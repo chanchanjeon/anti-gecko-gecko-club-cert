@@ -107,19 +107,20 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      align-items: start;
     }
     .parent-grid.single {
       grid-template-columns: 1fr;
-      max-width: 280px;
-      margin: 0 auto 18px;
+      max-width: 300px;
+      margin: 0 auto 14px;
     }
     .parent-card {
       background: #141417;
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px;
       overflow: hidden;
-      text-align: left;
+      text-align: center;
     }
     .parent-photo-wrap {
       width: 100%;
@@ -263,10 +264,10 @@
       function renderParentCard(role, name, pMorph, imgUrl) {
         var clean = safeImgUrl(imgUrl);
         var photoHtml = clean
-          ? '<img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.textContent=\'사진 없음\'">'
-          : '사진 없음';
+          ? '<div class="parent-photo-wrap"><img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.style.display=\'none\'"></div>'
+          : '';
         return '<div class="parent-card">'
-          + '<div class="parent-photo-wrap">' + photoHtml + '</div>'
+          + photoHtml
           + '<div class="parent-meta">'
           + '<div class="parent-role">' + esc(role) + '</div>'
           + '<div class="parent-name">' + esc(name || '-') + '</div>'
@@ -286,27 +287,16 @@
           ['성별', sex || '미구분'],
           ['해칭일', hatch || '-']
         ];
-        if (sire) dRows.push(['부 (아빠)', sire + (sm ? ' · ' + sm : '')]);
-        if (dam) dRows.push(['모 (엄마)', dam + (dm ? ' · ' + dm : '')]);
         if (tempId) dRows.push(['관리 번호', tempId]);
 
         var dKv = dRows.map(function (r) {
           return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
         }).join('');
 
-        var hasSireImg = !!safeImgUrl(simg);
-        var hasDamImg = !!safeImgUrl(dimg);
-        var gridHtml = '';
-        if (hasSireImg && !hasDamImg) {
-          gridHtml = '<div class="parent-grid single">' + renderParentCard('부 (아빠)', sire, sm, simg) + '</div>';
-        } else if (!hasSireImg && hasDamImg) {
-          gridHtml = '<div class="parent-grid single">' + renderParentCard('모 (엄마)', dam, dm, dimg) + '</div>';
-        } else {
-          gridHtml = '<div class="parent-grid">'
-            + renderParentCard('부 (아빠)', sire, sm, simg)
-            + renderParentCard('모 (엄마)', dam, dm, dimg)
-            + '</div>';
-        }
+        var gridHtml = '<div class="parent-grid">'
+          + renderParentCard('부', sire, sm, simg)
+          + renderParentCard('모', dam, dm, dimg)
+          + '</div>';
 
         el.innerHTML = ''
           + '<div class="pairing-title">' + esc(pairing) + '</div>'
