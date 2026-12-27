@@ -112,8 +112,7 @@
     }
     .parent-grid.single {
       grid-template-columns: 1fr;
-      max-width: 300px;
-      margin: 0 auto 14px;
+      margin: 0 0 14px;
     }
     .parent-card {
       background: #141417;
@@ -293,7 +292,10 @@
           return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
         }).join('');
 
-        var gridHtml = '<div class="parent-grid">'
+        var hasSireImg = !!safeImgUrl(simg);
+        var hasDamImg = !!safeImgUrl(dimg);
+        var gridCls = (hasSireImg === hasDamImg) ? 'parent-grid' : 'parent-grid single';
+        var gridHtml = '<div class="' + gridCls + '">'
           + renderParentCard('부', sire, sm, simg)
           + renderParentCard('모', dam, dm, dimg)
           + '</div>';
