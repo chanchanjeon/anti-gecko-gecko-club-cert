@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TEAM UNDERGROUND 분양 보증서</title>
+  <title>TEAM UNDERGROUND</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -23,19 +23,19 @@
     }
     .wrap {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
     }
     .card {
       background: #0e0e10;
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 22px;
-      padding: 28px 22px 24px;
+      padding: 26px 20px 24px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     .logo {
-      max-height: 92px;
-      max-width: 210px;
+      max-height: 88px;
+      max-width: 200px;
       object-fit: contain;
       display: block;
       margin: 0 auto 12px;
@@ -52,6 +52,13 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       margin: 5px 0 12px;
+      color: #ffffff;
+    }
+    .pairing-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 4px 0 16px;
       color: #ffffff;
     }
     .badge-row {
@@ -84,6 +91,70 @@
       background: rgba(94,214,148,0.14);
       border: 1px solid rgba(94,214,148,0.34);
       color: #5ed694;
+    }
+    .display-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.88);
+    }
+    .parent-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .parent-card {
+      background: #141417;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .parent-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1b1b1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.38);
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .parent-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .parent-meta {
+      padding: 10px 11px 11px;
+    }
+    .parent-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.48);
+      margin-bottom: 3px;
+    }
+    .parent-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .parent-morph {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.35;
+      word-break: keep-all;
     }
     .kv {
       text-align: left;
@@ -140,25 +211,27 @@
   <main class="wrap">
     <section class="card">
       <img class="logo" src="logo-dark.png" alt="TEAM UNDERGROUND 로고">
-      <div class="org">CERTIFICATE OF GUARANTEE</div>
-      <div class="title">TEAM UNDERGROUND</div>
+      <div id="headerLabel"></div>
       <div id="content"></div>
-      <div class="foot">
-        TEAM UNDERGROUND
-      </div>
+      <div class="foot">TEAM UNDERGROUND</div>
     </section>
   </main>
 
   <script>
     (function () {
       var q = new URLSearchParams(window.location.search);
+      var mode = q.get('mode') || 'cert';
       var code = q.get('code') || '';
+      var tempId = q.get('tempId') || '';
       var morph = q.get('morph') || '';
+      var sex = q.get('sex') || '';
       var hatch = q.get('hatch') || '';
       var sire = q.get('sire') || '';
       var sm = q.get('sm') || '';
+      var simg = q.get('simg') || '';
       var dam = q.get('dam') || '';
       var dm = q.get('dm') || '';
+      var dimg = q.get('dimg') || '';
       var sale = q.get('sale') || '';
       var breeder = q.get('breeder') || '';
       var buyer = q.get('buyer') || '';
@@ -169,9 +242,61 @@
         });
       }
 
+      function safeImgUrl(u) {
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u)) return u;
+        return '';
+      }
+
+      function renderParentCard(role, name, pMorph, imgUrl) {
+        var clean = safeImgUrl(imgUrl);
+        var photoHtml = clean
+          ? '<img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.textContent=\'사진 없음\'">'
+          : '사진 없음';
+        return '<div class="parent-card">'
+          + '<div class="parent-photo-wrap">' + photoHtml + '</div>'
+          + '<div class="parent-meta">'
+          + '<div class="parent-role">' + esc(role) + '</div>'
+          + '<div class="parent-name">' + esc(name || '-') + '</div>'
+          + (pMorph ? '<div class="parent-morph">' + esc(pMorph) + '</div>' : '')
+          + '</div></div>';
+      }
+
+      var headerEl = document.getElementById('headerLabel');
       var el = document.getElementById('content');
+
+      if (mode === 'display') {
+        document.title = (sire || '-') + ' × ' + (dam || '-') + ' · 부모 정보';
+        headerEl.innerHTML = '<div class="badge-row" style="margin-bottom:8px;"><span class="display-badge">부모 정보</span></div>';
+        var pairing = (sire || '-') + ' × ' + (dam || '-');
+        var dRows = [
+          ['모프', morph || '-'],
+          ['성별', sex || '미구분'],
+          ['해칭일', hatch || '-']
+        ];
+        if (sire) dRows.push(['부 (아빠)', sire + (sm ? ' · ' + sm : '')]);
+        if (dam) dRows.push(['모 (엄마)', dam + (dm ? ' · ' + dm : '')]);
+        if (tempId) dRows.push(['관리 번호', tempId]);
+
+        var dKv = dRows.map(function (r) {
+          return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
+        }).join('');
+
+        el.innerHTML = ''
+          + '<div class="pairing-title">' + esc(pairing) + '</div>'
+          + '<div class="parent-grid">'
+          + renderParentCard('부 (아빠)', sire, sm, simg)
+          + renderParentCard('모 (엄마)', dam, dm, dimg)
+          + '</div>'
+          + '<div class="kv">' + dKv + '</div>';
+        return;
+      }
+
+      document.title = 'TEAM UNDERGROUND 분양 보증서';
+      headerEl.innerHTML = '<div class="org">CERTIFICATE OF GUARANTEE</div><div class="title">TEAM UNDERGROUND</div>';
+
       if (!code && !morph && !hatch) {
-        el.innerHTML = '<div class="empty">유효한 개체 QR을 스캔하면<br>여기에 분양 보증서 정보가 표시됩니다.</div>';
+        el.innerHTML = '<div class="empty">유효한 개체 QR을 스캔하면<br>여기에 정보가 표시됩니다.</div>';
         return;
       }
 
