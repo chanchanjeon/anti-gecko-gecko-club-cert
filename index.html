@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TEAM UNDERGROUND · ANTI GECKO GECKO CLUB 분양 보증서</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070708;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+    .card {
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .logo {
+      max-height: 46px;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .org {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.58);
+      text-transform: uppercase;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 5px 0 12px;
+      color: #ffffff;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .id-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+    }
+    .verify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(94,214,148,0.14);
+      border: 1px solid rgba(94,214,148,0.34);
+      color: #5ed694;
+    }
+    .kv {
+      text-align: left;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 2px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .k {
+      color: rgba(255,255,255,0.54);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .v {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      word-break: keep-all;
+    }
+    .guarantee {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.92);
+      font-weight: 600;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
+    .foot {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.5;
+    }
+    .empty {
+      padding: 20px 6px;
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <img class="logo" src="logo-dark.png" alt="ANTI GECKO GECKO CLUB 로고">
+      <div class="org">TEAM UNDERGROUND</div>
+      <div class="title">ANTI GECKO GECKO CLUB</div>
+      <div id="content"></div>
+      <div class="foot">
+        CERTIFICATE OF GUARANTEE<br>
+        TEAM UNDERGROUND · ANTI GECKO GECKO CLUB
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      var code = q.get('code') || '';
+      var morph = q.get('morph') || '';
+      var hatch = q.get('hatch') || '';
+      var sire = q.get('sire') || '';
+      var sm = q.get('sm') || '';
+      var dam = q.get('dam') || '';
+      var dm = q.get('dm') || '';
+      var sale = q.get('sale') || '';
+      var buyer = q.get('buyer') || '';
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+        });
+      }
+
+      var el = document.getElementById('content');
+      if (!code && !morph && !hatch) {
+        el.innerHTML = '<div class="empty">유효한 개체 QR을 스캔하면<br>여기에 분양 보증서 정보가 표시됩니다.</div>';
+        return;
+      }
+
+      var rows = [
+        ['모프', morph || '-'],
+        ['해칭일', hatch || '-'],
+        ['부 (아빠)', (sire || '-') + (sm ? ' · ' + sm : '')],
+        ['모 (엄마)', (dam || '-') + (dm ? ' · ' + dm : '')]
+      ];
+      if (sale) rows.push(['분양일', sale]);
+      if (buyer) rows.push(['입양자', buyer]);
+
+      var kvHtml = rows.map(function (r) {
+        return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
+      }).join('');
+
+      el.innerHTML = ''
+        + '<div class="badge-row">'
+        + '<span class="id-badge">' + esc(code || '-') + '</span>'
+        + '<span class="verify-badge">정식 보증서</span>'
+        + '</div>'
+        + '<div class="kv">' + kvHtml + '</div>'
+        + '<p class="guarantee">이 개체는 팀 언더그라운드의<br>안티게코게코클럽이 보증합니다.</p>';
+    })();
+  </script>
+</body>
+</html>
