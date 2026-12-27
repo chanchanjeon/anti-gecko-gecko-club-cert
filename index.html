@@ -160,6 +160,7 @@
       var dam = q.get('dam') || '';
       var dm = q.get('dm') || '';
       var sale = q.get('sale') || '';
+      var breeder = q.get('breeder') || '';
       var buyer = q.get('buyer') || '';
 
       function esc(s) {
@@ -180,6 +181,7 @@
         ['부 (아빠)', (sire || '-') + (sm ? ' · ' + sm : '')],
         ['모 (엄마)', (dam || '-') + (dm ? ' · ' + dm : '')]
       ];
+      if (breeder) rows.push(['분양자', breeder]);
       if (sale) rows.push(['분양일', sale]);
       if (buyer) rows.push(['입양자', buyer]);
 
