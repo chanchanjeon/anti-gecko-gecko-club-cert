@@ -109,6 +109,11 @@
       gap: 10px;
       margin-bottom: 18px;
     }
+    .parent-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 280px;
+      margin: 0 auto 18px;
+    }
     .parent-card {
       background: #141417;
       border: 1px solid rgba(255,255,255,0.12);
@@ -242,11 +247,18 @@
         });
       }
 
+      var PARENT_PHOTOS = {
+        '유일': 'https://chanchanjeon.github.io/anti-gecko-gecko-club-cert/yuil.jpg'
+      };
+
       function safeImgUrl(u) {
         if (!u) return '';
         if (/^https?:\/\//i.test(u)) return u;
         return '';
       }
+
+      if (!simg && sire && PARENT_PHOTOS[sire.trim()]) simg = PARENT_PHOTOS[sire.trim()];
+      if (!dimg && dam && PARENT_PHOTOS[dam.trim()]) dimg = PARENT_PHOTOS[dam.trim()];
 
       function renderParentCard(role, name, pMorph, imgUrl) {
         var clean = safeImgUrl(imgUrl);
@@ -282,12 +294,23 @@
           return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
         }).join('');
 
+        var hasSireImg = !!safeImgUrl(simg);
+        var hasDamImg = !!safeImgUrl(dimg);
+        var gridHtml = '';
+        if (hasSireImg && !hasDamImg) {
+          gridHtml = '<div class="parent-grid single">' + renderParentCard('부 (아빠)', sire, sm, simg) + '</div>';
+        } else if (!hasSireImg && hasDamImg) {
+          gridHtml = '<div class="parent-grid single">' + renderParentCard('모 (엄마)', dam, dm, dimg) + '</div>';
+        } else {
+          gridHtml = '<div class="parent-grid">'
+            + renderParentCard('부 (아빠)', sire, sm, simg)
+            + renderParentCard('모 (엄마)', dam, dm, dimg)
+            + '</div>';
+        }
+
         el.innerHTML = ''
           + '<div class="pairing-title">' + esc(pairing) + '</div>'
-          + '<div class="parent-grid">'
-          + renderParentCard('부 (아빠)', sire, sm, simg)
-          + renderParentCard('모 (엄마)', dam, dm, dimg)
-          + '</div>'
+          + gridHtml
           + '<div class="kv">' + dKv + '</div>';
         return;
       }
